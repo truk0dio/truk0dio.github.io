@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>善解人衣网页网页版_在线穿搭推荐_智能衣橱管理</title>
+<meta name="description" content="善解人衣网页网页版是在线智能穿搭与衣橱管理平台，提供AI搭配推荐、换季衣橱整理、风格测评与穿搭灵感，打开浏览器即可使用。">
+<meta name="keywords" content="善解人衣网页网页版,在线穿搭,智能衣橱管理,AI搭配推荐">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="善解人衣网页网页版_在线穿搭推荐_智能衣橱管理">
+<meta property="og:description" content="善解人衣网页网页版提供AI搭配推荐、衣橱数字化管理与风格测评，浏览器直接访问，无需安装。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.shanjierenyi.example/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "善解人衣网页网页版",
+  "url": "https://www.shanjierenyi.example/",
+  "description": "善解人衣网页网页版是在线智能穿搭与衣橱管理平台，提供AI搭配推荐、换季衣橱整理、风格测评与穿搭灵感。",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.shanjierenyi.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#2f5d62;
+  --brand-dark:#1e3d41;
+  --brand-light:#e6f0f0;
+  --accent:#c9772f;
+  --accent-soft:#f6e7d7;
+  --ink:#16232b;
+  --ink-soft:#4a5c65;
+  --line:#d9e2e4;
+  --bg:#f7fafb;
+  --card:#ffffff;
+  --radius:18px;
+  --shadow:0 8px 28px rgba(22,35,43,.08);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:inherit;text-decoration:none;}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .6em;}
+p{margin:0 0 1em;}
+ul{margin:0;padding:0;list-style:none;}
+.container{width:min(1160px,92vw);margin:0 auto;}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:.6rem 1rem;z-index:99;}
+.skip:focus{left:1rem;top:1rem;}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(247,250,251,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.18rem;letter-spacing:.5px;color:var(--brand-dark);}
+.logo-mark{
+  width:36px;height:36px;border-radius:11px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:700;
+}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:var(--card);
+  border-radius:12px;padding:.45rem .7rem;font-size:.95rem;color:var(--ink);cursor:pointer;
+}
+.nav-links{display:flex;align-items:center;gap:.25rem;flex-wrap:wrap;}
+.nav-links a{
+  padding:.5rem .8rem;border-radius:10px;font-size:.94rem;color:var(--ink-soft);
+  transition:background .2s,color .2s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:var(--brand-light);color:var(--brand-dark);outline:none;}
+.nav-links a[aria-current="true"]{color:var(--brand-dark);font-weight:600;background:var(--brand-light);}
+
+/* hero */
+.hero{
+  padding:3.4rem 0 2.6rem;
+  background:
+    radial-gradient(900px 420px at 85% -10%,rgba(201,119,47,.14),transparent 70%),
+    radial-gradient(700px 380px at 0% 0%,rgba(47,93,98,.13),transparent 70%),
+    var(--bg);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;}
+.badge{
+  display:inline-block;background:var(--accent-soft);color:#8a4f18;
+  font-size:.82rem;padding:.3rem .75rem;border-radius:999px;margin-bottom:1rem;font-weight:600;
+}
+.hero h1{font-size:clamp(1.7rem,3.6vw,2.6rem);color:var(--brand-dark);letter-spacing:.5px;}
+.hero h1 span{color:var(--accent);}
+.hero-lead{font-size:1.03rem;color:var(--ink-soft);max-width:36em;}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.2rem;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.72rem 1.35rem;border-radius:12px;font-weight:600;font-size:.96rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--brand);color:#fff;}
+.btn-primary:hover,.btn-primary:focus-visible{background:var(--brand-dark);transform:translateY(-2px);box-shadow:0 10px 22px rgba(47,93,98,.28);outline:none;}
+.btn-ghost{background:var(--card);color:var(--brand-dark);border-color:var(--line);}
+.btn-ghost:hover,.btn-ghost:focus-visible{border-color:var(--brand);transform:translateY(-2px);outline:none;}
+.hero-visual{border-radius:24px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#fff;}
+.hero-visual img{aspect-ratio:4/3;object-fit:cover;}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.8rem;}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem;}
+.stat b{display:block;font-size:1.22rem;color:var(--brand-dark);}
+.stat span{font-size:.82rem;color:var(--ink-soft);}
+
+/* section base */
+section{padding:3.2rem 0;}
+.sec-head{max-width:44em;margin-bottom:1.8rem;}
+.sec-head .eyebrow{color:var(--accent);font-weight:700;font-size:.84rem;letter-spacing:1.5px;text-transform:uppercase;display:block;margin-bottom:.4rem;}
+.sec-head h2{font-size:clamp(1.35rem,2.4vw,1.85rem);color:var(--brand-dark);}
+.sec-head p{color:var(--ink-soft);}
+
+/* feature grid */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.feature{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.feature:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bfd3d4;}
+.feature .ico{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+  background:var(--brand-light);color:var(--brand-dark);font-size:1.15rem;font-weight:700;margin-bottom:.8rem;
+}
+.feature h3{font-size:1.08rem;color:var(--brand-dark);}
+.feature p{font-size:.94rem;color:var(--ink-soft);margin:0;}
+
+/* filter + cards */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;justify-content:space-between;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.85rem 1rem;margin-bottom:1.4rem;
+}
+.search-box{display:flex;align-items:center;gap:.5rem;flex:1 1 260px;}
+.search-box input{
+  width:100%;padding:.62rem .9rem;border-radius:11px;border:1px solid var(--line);
+  font-size:.95rem;background:var(--bg);color:var(--ink);
+}
+.search-box input:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand);}
+.tags{display:flex;gap:.45rem;flex-wrap:wrap;}
+.tag{
+  padding:.4rem .85rem;border-radius:999px;border:1px solid var(--line);background:var(--card);
+  font-size:.86rem;color:var(--ink-soft);cursor:pointer;transition:all .18s;
+}
+.tag:hover{border-color:var(--brand);color:var(--brand-dark);}
+.tag.active{background:var(--brand);color:#fff;border-color:var(--brand);}
+.tag:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+.card-img{aspect-ratio:16/10;overflow:hidden;background:var(--brand-light);}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.card:hover .card-img img{transform:scale(1.06);}
+.card-body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.55rem;flex:1;}
+.card-body h3{font-size:1.05rem;color:var(--brand-dark);margin:0;}
+.card-body p{font-size:.9rem;color:var(--ink-soft);margin:0;}
+.card-meta{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:auto;padding-top:.6rem;border-top:1px dashed var(--line);}
+.like-btn,.fav-btn{
+  display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);background:var(--bg);
+  border-radius:999px;padding:.34rem .7rem;font-size:.84rem;color:var(--ink-soft);cursor:pointer;transition:all .18s;
+}
+.like-btn:hover,.fav-btn:hover{border-color:var(--brand);color:var(--brand-dark);}
+.like-btn.liked{background:#fdecef;border-color:#e7a2ae;color:#b03a52;}
+.fav-btn.faved{background:var(--accent-soft);border-color:#dcae7e;color:#8a4f18;}
+.like-btn:focus-visible,.fav-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px;}
+.empty{padding:2rem;text-align:center;color:var(--ink-soft);border:1px dashed var(--line);border-radius:16px;}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;position:relative;}
+.step b.num{
+  position:absolute;top:-14px;left:1.2rem;background:var(--brand);color:#fff;
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:.92rem;
+}
+.step h3{font-size:1rem;margin-top:.6rem;color:var(--brand-dark);}
+.step p{font-size:.9rem;color:var(--ink-soft);margin:0;}
+
+/* split feature */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center;}
+.split-img{border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);}
+.split-img img{aspect-ratio:5/4;object-fit:cover;}
+.split h2{font-size:clamp(1.35rem,2.4vw,1.8rem);color:var(--brand-dark);}
+.split p{color:var(--ink-soft);}
+.check-list li{
+  display:flex;gap:.6rem;padding:.45rem 0;font-size:.95rem;color:var(--ink-soft);
+}
+.check-list li::before{
+  content:"✓";color:var(--brand);font-weight:800;
+}
+
+/* faq */
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:.75rem;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:1rem 1.1rem;font-size:1rem;font-weight:600;color:var(--brand-dark);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:focus-visible{outline:2px solid var(--brand);outline-offset:-2px;}
+.faq-q .sign{color:var(--accent);font-size:1.2rem;transition:transform .2s;}
+.faq-item.open .faq-q .sign{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem;}
+.faq-item.open .faq-a{max-height:340px;padding-bottom:1rem;}
+.faq-a p{font-size:.93rem;color:var(--ink-soft);margin:0;}
+
+/* newsletter / cta */
+.cta{
+  background:linear-gradient(135deg,var(--brand-dark),var(--brand));
+  color:#eaf3f3;border-radius:26px;padding:2.4rem;text-align:center;
+}
+.cta h2{color:#fff;font-size:clamp(1.3rem,2.4vw,1.9rem);}
+.cta p{color:#c9dede;max-width:40em;margin:0 auto 1.4rem;}
+.cta form{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;}
+.cta input{
+  padding:.72rem 1rem;border-radius:12px;border:0;min-width:240px;font-size:.95rem;color:var(--ink);
+}
+.cta input:focus{outline:2px solid var(--accent);}
+.cta .btn-primary{background:var(--accent);}
+.cta .btn-primary:hover{background:#a85f20;}
+.form-msg{font-size:.88rem;color:#ffd9b5;margin-top:.8rem;min-height:1.2em;}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:var(--brand-dark);color:#fff;padding:.7rem 1.15rem;border-radius:12px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:120;
+  box-shadow:0 10px 24px rgba(0,0,0,.2);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* back to top */
+.back-top{
+  position:fixed;right:20px;bottom:22px;width:46px;height:46px;border-radius:14px;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.05rem;
+  display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .2s;
+  box-shadow:0 8px 20px rgba(47,93,98,.32);z-index:60;
+}
+.back-top.show{opacity:1;pointer-events:auto;}
+.back-top:hover{transform:translateY(-3px);}
+.back-top:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+/* footer */
+.site-footer{background:#12262b;color:#b9cdcd;padding:2.8rem 0 1.6rem;margin-top:2rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem;}
+.site-footer h4{color:#fff;font-size:.96rem;margin-bottom:.7rem;}
+.site-footer p{font-size:.9rem;color:#9bb4b4;}
+.site-footer a{font-size:.9rem;color:#b9cdcd;display:block;padding:.2rem 0;transition:color .18s;}
+.site-footer a:hover,.site-footer a:focus-visible{color:#fff;outline:none;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;
+  font-size:.82rem;color:#8aa4a4;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem;}
+  .grid-3,.cards{grid-template-columns:repeat(2,1fr);}
+  .steps{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block;}
+  .nav-links{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:var(--card);border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;padding:.6rem 5vw 1rem;gap:.15rem;
+    box-shadow:0 12px 26px rgba(22,35,43,.1);
+  }
+  .nav-links.open{display:flex;}
+  .nav-links a{padding:.72rem .8rem;}
+  .split{grid-template-columns:1fr;gap:1.4rem;}
+  .stats{grid-template-columns:1fr;}
+  section{padding:2.4rem 0;}
+  .cta{padding:1.8rem 1.2rem;}
+}
+@media (max-width:560px){
+  .grid-3,.cards,.steps{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .toolbar{flex-direction:column;align-items:stretch;}
+  .tags{justify-content:flex-start;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="logo" href="#top" aria-label="善解人衣网页网页版首页">
+      <span class="logo-mark" aria-hidden="true">善</span>
+      <span>善解人衣网页网页版</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">☰ 菜单</button>
+    <nav id="navLinks" class="nav-links" aria-label="主导航">
+      <a href="#top" aria-current="true">首页</a>
+      <a href="#features">核心能力</a>
+      <a href="#inspiration">穿搭灵感</a>
+      <a href="#process">使用流程</a>
+      <a href="#style-lab">风格实验室</a>
+      <a href="#faq">常见问题</a>
+      <a href="#join">加入我们</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">浏览器即用 · 无需安装客户端</span>
+        <h1>善解人衣网页网页版，让每一件衣服<span>都被读懂</span></h1>
+        <p class="hero-lead">
+          善解人衣网页网页版把衣橱整理、AI 搭配推荐、季节切换与个人风格测评放进同一个网页工作台。
+          打开链接就能开始记录、筛选与试搭，手机、平板、电脑内容实时同步，帮助你在通勤、约会、旅行和运动等场景里快速找到当天的合适组合。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#inspiration">浏览穿搭灵感</a>
+          <a class="btn btn-ghost" href="#process">了解使用流程</a>
+        </div>
+        <div class="stats" aria-label="平台数据概览">
+          <div class="stat"><b>128 万+</b><span>累计录入单品</span></div>
+          <div class="stat"><b>36 类</b><span>细分穿搭场景</span></div>
+          <div class="stat"><b>4.8 分</b><span>用户综合满意度</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=70" alt="善解人衣网页网页版展示的衣橱整理与日常穿搭搭配场景" loading="eager" width="900" height="675">
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Core Features</span>
+        <h2>善解人衣网页网页版的六大核心能力</h2>
+        <p>从单品录入到成套推荐，网页端把分散的穿搭经验整理成可复用、可检索的衣橱数据库，让选择变少、搭配变准。</p>
+      </div>
+      <div class="grid-3">
+        <article class="feature">
+          <div class="ico" aria-hidden="true">衣</div>
+          <h3>衣橱数字化管理</h3>
+          <p>按品类、颜色、季节、场合给单品打标签，支持批量上传图片与备注洗涤方式，换季时一键生成收纳清单，减少重复购买。</p>
+        </article>
+        <article class="feature">
+          <div class="ico" aria-hidden="true">搭</div>
+          <h3>AI 搭配推荐</h3>
+          <p>结合天气、场合与现有衣橱单品，输出上中下三段式组合建议，并给出配色说明，让你知道为什么这样搭更好看。</p>
+        </article>
+        <article class="feature">
+          <div class="ico" aria-hidden="true">测</div>
+          <h3>个人风格测评</h3>
+          <p>通过肤色、身形、日常动线与偏好问卷，生成风格倾向报告，帮助你在网页端建立更适合自己的选款标准。</p>
+        </article>
+        <article class="feature">
+          <div class="ico" aria-hidden="true">历</div>
+          <h3>穿搭日历记录</h3>
+          <p>每天记录一次实穿组合并保留照片，久之后形成个人穿搭档案，回头复盘时能清晰看到哪些单品真正被高频使用。</p>
+        </article>
+        <article class="feature">
+          <div class="ico" aria-hidden="true">省</div>
+          <h3>闲置与购入建议</h3>
+          <p>统计单品穿着频次与使用成本，识别长期闲置衣物，并在网页端给出补位建议，避免同类单品反复重叠。</p>
+        </article>
+        <article class="feature">
+          <div class="ico" aria-hidden="true">同</div>
+          <h3>多端实时同步</h3>
+          <p>网页端数据与手机端保持一致，出门前用手机查看，回家后在电脑上整理，搭配方案与标签结构始终保持统一。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inspiration with filter -->
+  <section id="inspiration">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Inspiration</span>
+        <h2>今日穿搭灵感：按场景筛选你的组合</h2>
+        <p>善解人衣网页网页版持续更新不同场景的搭配方案，使用下方搜索与标签即可即时过滤，找到与当天行程最匹配的一套。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <label for="searchInput" class="skip-label" style="position:absolute;left:-9999px;">搜索穿搭灵感</label>
+          <input id="searchInput" type="search" placeholder="搜索场景、单品或风格，例如：通勤 衬衫">
+        </div>
+        <div class="tags" role="group" aria-label="标签筛选">
+          <button class="tag active" data-tag="all">全部</button>
+          <button class="tag" data-tag="通勤">通勤</button>
+          <button class="tag" data-tag="约会">约会</button>
+          <button class="tag" data-tag="旅行">旅行</button>
+          <button class="tag" data-tag="运动">运动</button>
+        </div>
+      </div>
+
+      <div class="cards" id="cardList">
+        <article class="card" data-tag="通勤" data-keywords="通勤 衬衫 西装 极简 秋">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=700&q=70" alt="通勤场景下的浅色衬衫搭配灰调西装外套的上班穿搭" loading="lazy" width="700" height="438">
+          </div>
+          <div class="card-body">
+            <h3>城市通勤：衬衫与西装的克制层次</h3>
+            <p>选择垂坠感衬衫作为内搭，外罩短款结构西装，下装用直筒长裤拉长比例。整体控制在三种以内颜色，适合会议与日常办公。</p>
+            <div class="card-meta">
+              <button class="like-btn" data-count="128">♥ <span>128</span></button>
+              <button class="fav-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="约会" data-keywords="约会 针织 裙装 柔和 氛围">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=70" alt="约会场景下柔和针织上衣与半身裙的温柔系穿搭示范" loading="lazy" width="700" height="438">
+          </div>
+          <div class="card-body">
+            <h3>轻松约会：针织与半裙的柔和过渡</h3>
+            <p>用浅色针织搭配中长半裙，材质对比带来层次感。配饰选择小体量耳饰与简洁包型，让视觉焦点自然落在面部与整体轮廓。</p>
+            <div class="card-meta">
+              <button class="like-btn" data-count="96">♥ <span>96</span></button>
+              <button class="fav-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="旅行" data-keywords="旅行 叠穿 外套 轻量 出差">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=700&q=70" alt="旅行场景中轻量外套与休闲内搭的叠穿出行造型" loading="lazy" width="700" height="438">
+          </div>
+          <div class="card-body">
+            <h3>短途旅行：一衣多穿的叠穿方案</h3>
+            <p>以轻量外套作为核心，内搭与下装选择易打理面料，鞋子兼顾步行与拍照需求。整套只带三件上衣即可覆盖两天行程。</p>
+            <div class="card-meta">
+              <button class="like-btn" data-count="74">♥ <span>74</span></button>
+              <button class="fav-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="运动" data-keywords="运动 卫衣 舒适 机能 跑步">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=700&q=70" alt="运动场景中透气卫衣与简约短裤的轻机能穿搭效果" loading="lazy" width="700" height="438">
+          </div>
+          <div class="card-body">
+            <h3>轻运动：透气面料与机能细节</h3>
+            <p>优先选择吸湿排汗的上衣与弹性下装，鞋履注意缓震与包裹。颜色以低饱和为主，日常通勤与运动场景可以自然衔接。</p>
+            <div class="card-meta">
+              <button class="like-btn" data-count="61">♥ <span>61</span></button>
+              <button class="fav-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="通勤" data-keywords="通勤 风衣 秋季 层次 黑白">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=700&q=70" alt="秋季通勤风衣搭配简约内搭与长裤的城市造型" loading="lazy" width="700" height="438">
+          </div>
+          <div class="card-body">
+            <h3>秋季风衣：用轮廓感撑起通勤气场</h3>
+            <p>长风衣搭配高腰长裤，内搭保持简洁，腰带位置决定整体视觉重心。适合早晚温差明显的换季时段，兼顾保暖与利落。</p>
+            <div class="card-meta">
+              <button class="like-btn" data-count="112">♥ <span>112</span></button>
+              <button class="fav-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="约会" data-keywords="约会 连衣裙 细节 色彩 氛围">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=700&q=70" alt="约会场景中的连衣裙搭配与细节配饰展示" loading="lazy" width="700" height="438">
+          </div>
+          <div class="card-body">
+            <h3>细节造型：连衣裙的整体氛围控制</h3>
+            <p>连衣裙的版型决定上半身比例，配饰只需一到两件。在善解人衣网页网页版的搭配日历中记录当天实穿效果，便于后期复盘。</p>
+            <div class="card-meta">
+              <button class="like-btn" data-count="89">♥ <span>89</span></button>
+              <button class="fav-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="empty" id="emptyState" hidden>没有匹配的穿搭方案，试试其他关键词或标签。</div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">How It Works</span>
+        <h2>四步完成你的第一份线上衣橱</h2>
+        <p>善解人衣网页网页版的操作路径尽量短，先把衣橱搬进网页，再让系统理解你的偏好，后续推荐会随记录越来越贴合。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <b class="num">1</b>
+          <h3>录入单品</h3>
+          <p>拍照或上传图片，填写品类、颜色与季节标签，十分钟即可建立基础衣橱档案。</p>
+        </article>
+        <article class="step">
+          <b class="num">2</b>
+          <h3>完成风格测评</h3>
+          <p>回答肤色、身形与场景偏好问卷，系统生成风格倾向与选色建议报告。</p>
+        </article>
+        <article class="step">
+          <b class="num">3</b>
+          <h3>生成搭配方案</h3>
+          <p>选择天气与场合，AI 从衣橱内挑选单品组合，并给出配色与比例说明。</p>
+        </article>
+        <article class="step">
+          <b class="num">4</b>
+          <h3>记录与复盘</h3>
+          <p>把当天实穿搭配存入日历，积累数据后查看高频单品与闲置清单。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Style lab split -->
+  <section id="style-lab">
+    <div class="container split">
+      <div class="split-img">
+        <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=900&q=70" alt="善解人衣网页网页版风格实验室中的衣橱整理与搭配分析界面示意" loading="lazy" width="900" height="720">
+      </div>
+      <div>
+        <span class="eyebrow">Style Lab</span>
+        <h2>风格实验室：把搭配经验变成可复用的方法</h2>
+        <p>
+          搭配不是凭感觉的偶然结果，而是色彩、材质与比例共同作用的产物。善解人衣网页网页版把常见的判断规则整理成可视化的分析工具，
+          让你在挑选单品时知道该看哪里，而不是反复试错。
+        </p>
+        <ul class="check-list">
+          <li>色彩分析：根据肤色与发色给出基础色与点缀色的搭配区间</li>
+          <li>比例分析：按身形特征提示上装长度与腰线位置</li>
+          <li>材质对比：软硬、粗细与光泽度的组合参考</li>
+          <li>场景匹配：通勤、社交、休闲与运动的风格切换建议</li>
+        </ul>
+        <p>
+          这些分析结果会直接参与 AI 搭配推荐的排序，因此你越常使用衣橱管理功能，得到的建议就越具体、越贴近真实生活场景。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于善解人衣网页网页版，你可能想知道</h2>
+        <p>以下问题整理自用户在使用网页版过程中最常见的疑问，点击即可展开查看解答。</p>
+      </div>
+
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">善解人衣网页网页版需要下载安装吗？<span class="sign">＋</span></button>
+          <div class="faq-a"><p>不需要。善解人衣网页网页版是纯浏览器应用，通过链接即可访问，支持主流桌面与移动浏览器。手机端可添加到主屏幕，使用体验接近原生应用。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">衣橱数据在换设备后还能看到吗？<span class="sign">＋</span></button>
+          <div class="faq-a"><p>可以。登录同一账号后，衣橱单品、标签结构和穿搭日历会自动同步。建议在整理大量单品时使用电脑端操作，出行前用手机端快速查看。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">AI 搭配推荐会考虑天气和场合吗？<span class="sign">＋</span></button>
+          <div class="faq-a"><p>会。推荐引擎会结合所在地天气、当日温度区间与所选场合，从你已录入的衣橱单品中筛选组合，并说明配色与层次思路，方便你自行微调。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">上传的单品图片会被公开吗？<span class="sign">＋</span></button>
+          <div class="faq-a"><p>默认不会。衣橱内容属于个人数据，只有在主动发布穿搭卡片并选择公开时，其他用户才能看到相关内容，你可以随时在设置中撤回。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">闲置与购入建议的依据是什么？<span class="sign">＋</span></button>
+          <div class="faq-a"><p>系统会根据单品在穿搭日历中的出现频次、季节覆盖度与使用成本给出提示，帮助你识别长期未穿的单品，并判断新购单品是否能与现有衣橱形成更多组合。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="join">
+    <div class="container">
+      <div class="cta">
+        <h2>从今天开始，让衣橱更清楚一点</h2>
+        <p>留下邮箱，即可领取善解人衣网页网页版的换季衣橱整理清单与配色速查表，我们也会在有新功能上线时第一时间通知你。</p>
+        <form id="subscribeForm" novalidate>
+          <label for="emailInput" style="position:absolute;left:-9999px;">邮箱地址</label>
+          <input id="emailInput" type="email" placeholder="请输入常用邮箱" required>
+          <button class="btn btn-primary" type="submit">领取整理清单</button>
+          <button class="btn btn-ghost" type="button" id="copyLinkBtn">复制本页链接</button>
+        </form>
+        <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>善解人衣网页网页版</h4>
+        <p>在线智能穿搭与衣橱管理平台，提供 AI 搭配推荐、换季整理、风格测评与穿搭日历，浏览器直接访问，多端同步使用。</p>
+      </div>
+      <div>
+        <h4>功能导航</h4>
+        <a href="#features">核心能力</a>
+        <a href="#inspiration">穿搭灵感</a>
+        <a href="#process">使用流程</a>
+        <a href="#style-lab">风格实验室</a>
+      </div>
+      <div>
+        <h4>帮助与支持</h4>
+        <a href="#faq">常见问题</a>
+        <a href="#join">获取整理清单</a>
+        <a href="#top">返回页面顶部</a>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <a href="#join">合作与反馈</a>
+        <a href="#faq">数据与隐私说明</a>
+        <a href="#top">善解人衣网页网页版</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 善解人衣网页网页版 · 保留所有权利</span>
+      <span>关键词：在线穿搭 · 智能衣橱管理 · AI搭配推荐</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* -------- 移动端导航折叠 -------- */
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      Array.prototype.forEach.call(navLinks.querySelectorAll('a'), function(a){
+        a.removeAttribute('aria-current');
+      });
+      e.target.setAttribute('aria-current','true');
+    }
+  });
+
+  /* -------- Toast -------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* -------- 标签筛选 + 搜索 -------- */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardList .card'));
+  var tags = Array.prototype.slice.call(document.querySelectorAll('.tags .tag'));
+  var searchInput = document.getElementById('searchInput');
+  var emptyState = document.getElementById('emptyState');
+  var currentTag = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tag = card.getAttribute('data-tag') || '';
+      var kw = (card.getAttribute('data-keywords') || '').toLowerCase();
+      var text = card.textContent.toLowerCase();
+      var tagOk = (currentTag === 'all') || (tag === currentTag);
+      var qOk = (!q) || kw.indexOf(q) > -1 || text.indexOf(q) > -1;
+      var show = tagOk && qOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyState.hidden = visible > 0;
+  }
+
+  tags.forEach(function(t){
+    t.addEventListener('click', function(){
+      tags.forEach(function(x){ x.classList.remove('active'); });
+      t.classList.add('active');
+      currentTag = t.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* -------- 点赞 -------- */
+  document.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like-btn');
+    if(likeBtn){
+      var span = likeBtn.querySelector('span');
+      var base = parseInt(likeBtn.getAttribute('data-count'), 10);
+      if(!likeBtn.classList.contains('liked')){
+        likeBtn.classList.add('liked');
+        span.textContent = base + 1;
+        showToast('已点赞，感谢你的认可');
+      } else {
+        likeBtn.classList.remove('liked');
+        span.textContent = base;
+        showToast('已取消点赞');
+      }
+      return;
+    }
+
+    var favBtn = e.target.closest('.fav-btn');
+    if(favBtn){
+      var faved = favBtn.classList.toggle('faved');
+      favBtn.textContent = faved ? '★ 已收藏' : '☆ 收藏';
+      showToast(faved ? '已加入收藏夹' : '已取消收藏');
+      return;
+    }
+
+    /* -------- FAQ 展开折叠 -------- */
+    var faqQ = e.target.closest('.faq-q');
+    if(faqQ){
+      var item = faqQ.parentElement;
+      var isOpen = item.classList.toggle('open');
+      faqQ.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+  });
+
+  /* -------- 订阅表单 -------- */
+  var form = document.getElementById('subscribeForm');
+  var emailInput = document.getElementById('emailInput');
+  var formMsg = document.getElementById('formMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = (emailInput.value || '').trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    if(!ok){
+      formMsg.textContent = '请输入正确的邮箱格式，例如 name@example.com';
+      emailInput.focus();
+      return;
+    }
+    formMsg.textContent = '已收到，整理清单将发送至 ' + v;
+    showToast('订阅成功，请查收邮件');
+    emailInput.value = '';
+  });
+
+  /* -------- 复制链接 -------- */
+  var copyBtn = document.getElementById('copyLinkBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制到剪贴板');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('当前浏览器不支持自动复制，请手动复制');
+    }
+  });
+
+  /* -------- 回到顶部 -------- */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){
+      backTop.classList.add('show');
+    } else {
+      backTop.classList.remove('show');
+    }
+  });
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+</body>
+</html>
